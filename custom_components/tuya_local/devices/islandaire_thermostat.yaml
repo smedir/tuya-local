@@ -1,0 +1,133 @@
+name: Thermostat
+products:
+  - id: iwcrmgjyjo9rtwuk
+    manufacturer: Islandaire
+    model: Thermostat
+entities:
+  - entity: climate
+    translation_key: thermostat
+    dps:
+      - id: 1
+        type: string
+        name: hvac_mode
+        mapping:
+          - dps_val: "off"
+            value: "off"
+          - dps_val: heat
+            value: heat
+          - dps_val: cold
+            value: cool
+          - dps_val: auto
+            value: heat_cool
+      - id: 10
+        type: integer
+        name: current_temperature
+      - id: 12
+        type: integer
+        name: target_temp_high
+        range:
+          min: 41
+          max: 95
+      - id: 13
+        type: integer
+        name: target_temp_low
+        range:
+          min: 41
+          max: 95
+      - id: 14
+        type: string
+        name: temperature_unit
+        mapping:
+          - dps_val: f
+            value: F
+          - dps_val: c
+            value: C
+      - id: 15
+        type: string
+        name: fan_mode
+        mapping:
+          - dps_val: auto
+            value: auto
+          - dps_val: low
+            value: low
+          - dps_val: middle
+            value: medium
+          - dps_val: high
+            value: high
+      - id: 101
+        type: string
+        name: hvac_action
+        optional: true
+        mapping:
+          - dps_val: idle
+            value: idle
+          - dps_val: heating
+            value: heating
+          - dps_val: colding
+            value: cooling
+  - entity: select
+    name: Schedule mode
+    dps:
+      - id: 5
+        type: string
+        name: option
+        mapping:
+          - dps_val: manual
+            value: Manual
+          - dps_val: program
+            value: Program
+          - dps_val: temporary
+            value: Temporary
+  - entity: lock
+    translation_key: child_lock
+    category: config
+    dps:
+      - id: 16
+        type: boolean
+        name: lock
+  - entity: number
+    name: Active target temperature (F)
+    category: config
+    dps:
+      - id: 11
+        type: integer
+        name: value
+        range:
+          min: 41
+          max: 95
+  - entity: sensor
+    class: humidity
+    dps:
+      - id: 3
+        type: integer
+        name: sensor
+        unit: "%"
+        class: measurement
+  - entity: sensor
+    name: DP8
+    category: diagnostic
+    dps:
+      - id: 8
+        type: integer
+        name: sensor
+  - entity: sensor
+    name: DP17 (undocumented)
+    category: diagnostic
+    dps:
+      - id: 17
+        type: integer
+        name: sensor
+        optional: true
+  - entity: text
+    name: Weekly schedule raw
+    category: diagnostic
+    dps:
+      - id: 18
+        type: base64
+        name: value
+        optional: true
+        force: true
+        # The external scheduler writes 168 bytes as 224 base64 characters.
+        range:
+          min: 224
+          max: 224
